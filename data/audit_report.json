@@ -1,0 +1,144 @@
+{
+  "ffpp": {
+    "originals": 1000,
+    "Deepfakes": 1000,
+    "Face2Face": 1000,
+    "FaceSwap": 1000,
+    "NeuralTextures": 1000,
+    "FaceShifter": 1000,
+    "DeepFakeDetection": 1000,
+    "split_videos": {
+      "train": 720,
+      "val": 140,
+      "test": 140
+    },
+    "missing_manipulated_for_split_pairs": 0,
+    "sample_unreadable": 0
+  },
+  "celebdf": {
+    "test_videos": 518,
+    "label_counts(1=real,0=fake)": {
+      "1": 178,
+      "0": 340
+    },
+    "listed_but_missing": 0,
+    "sample_unreadable": 0
+  },
+  "dfdc": {
+    "videos": {
+      "REAL": 826,
+      "FAKE": 1441
+    },
+    "fakes_without_real_original": 0,
+    "keep_list_rows": 2267,
+    "sample_unreadable": 0
+  },
+  "dfdcp": {
+    "video_folders_on_disk": 654,
+    "keep_list": 654,
+    "on_disk_not_in_keep": 0,
+    "keep_missing_on_disk": 0,
+    "sample_unreadable": 0
+  },
+  "dfd": {
+    "manipulated": 3068,
+    "original": 364,
+    "ffpp_copy": 1000,
+    "ffpp_copy_files_same_size_as_standalone": 1000
+  },
+  "wild_test": {
+    "fake": 3398,
+    "fake_groups(first filename token)": 81,
+    "fake_sample_unreadable": 0,
+    "real": 3370,
+    "real_groups(first filename token)": 93,
+    "real_sample_unreadable": 0
+  },
+  "ffhq": {
+    "images": 3000,
+    "sample_unreadable": 0,
+    "size_first": [
+      512,
+      512
+    ]
+  },
+  "df40": {
+    "CollabDiff": {
+      "fake_images": 1000,
+      "fake_sizes": "{(512, 512): 12}",
+      "real_images": 1000,
+      "real_sizes": "{(178, 218): 12}"
+    },
+    "MidJourney": {
+      "fake_images": 635,
+      "fake_sizes": "{(1024, 1024): 12}",
+      "real_images": 1000,
+      "real_sizes": "{(256, 256): 12}"
+    },
+    "whichfaceisreal": {
+      "fake_images": 1001,
+      "fake_sizes": "{(1024, 1024): 12}",
+      "real_images": 1000,
+      "real_sizes": "{(1024, 1024): 12}"
+    },
+    "styleclip": {
+      "fake_images": 2824,
+      "fake_sizes": "{(1024, 1024): 12}",
+      "real_images": 1000,
+      "real_sizes": "{(178, 218): 12}"
+    },
+    "deepfacelab": {
+      "fake_images": 3122,
+      "fake_sizes": "{(256, 256): 12}",
+      "real_images": 1547,
+      "real_sizes": "{(256, 256): 12}"
+    },
+    "heygen": {
+      "fake_images": 1605,
+      "fake_sizes": "{(256, 256): 12}",
+      "real_images": 7536,
+      "real_sizes": "{(512, 512): 12}"
+    },
+    "sd2.1": {
+      "fake_images": 18650,
+      "fake_sizes": "{(512, 512): 12}",
+      "real_images": "(Celeb-DF real data folder)",
+      "real_sizes": "{(256, 256): '(Celeb-DF real data folder)'}"
+    },
+    "DiT": {
+      "fake_images": 18650,
+      "fake_sizes": "{(256, 256): 12}",
+      "real_images": "(Celeb-DF real data folder)",
+      "real_sizes": "{(256, 256): '(Celeb-DF real data folder)'}"
+    },
+    "pixart": {
+      "fake_images": 18650,
+      "fake_sizes": "{(1024, 1024): 12}",
+      "real_images": "(Celeb-DF real data folder)",
+      "real_sizes": "{(256, 256): '(Celeb-DF real data folder)'}"
+    },
+    "StyleGANXL": {
+      "fake_images": 18650,
+      "fake_sizes": "{(256, 256): 12}",
+      "real_images": "(Celeb-DF real data folder)",
+      "real_sizes": "{(256, 256): '(Celeb-DF real data folder)'}"
+    },
+    "simswap": {
+      "fake_images": 20322,
+      "fake_sizes": "{(256, 256): 12}",
+      "real_images": "(Celeb-DF real data folder)",
+      "real_sizes": "{(256, 256): '(Celeb-DF real data folder)'}"
+    },
+    "sadtalker": {
+      "fake_images": 20986,
+      "fake_sizes": "{(256, 256): 12}",
+      "real_images": "(Celeb-DF real data folder)",
+      "real_sizes": "{(256, 256): '(Celeb-DF real data folder)'}"
+    },
+    "_celebdf_real_for_df40": {
+      "images": 18650,
+      "sizes": "{(256, 256): 12}"
+    }
+  },
+  "problems": []
+}

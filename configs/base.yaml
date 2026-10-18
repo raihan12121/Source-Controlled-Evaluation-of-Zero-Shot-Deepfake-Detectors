@@ -1,0 +1,49 @@
+# SANE-CLIP base config. Every experiment is a small override of this file.
+model:
+  name: ViT-L-14          # use ViT-B-16 for ablations / multi-seed runs
+  pretrained: openai
+  layernorm_only: true    # GenD / LNCLIP-DF recipe: only LayerNorm params train
+  use_eraser: true
+  dropout: 0.0
+  logit_scale: 10.0       # fixed temperature on the unit-norm features; measured: val AUROC after 400 steps 0.74 (scale 1) vs 0.83 (scale 10) vs 0.83 (scale 30)
+
+data:
+  manifest: data/manifests/train_val.csv     # produced by scripts/06_build_manifest.py
+  identity_npz: data/identity_pca64.npz      # produced by scripts/05_identity.py (used when erasure.enabled)
+  root: ""                                   # prefix for manifest paths
+  size: 224
+  paired_frac: 0.5        # fraction of each batch made of same-source real/fake pairs
+  recon_frac: 0.2         # chance that a pair's fake is a reconstruction negative
+  aug:
+    jpeg_p: 0.5
+    jpeg_range: [40, 100]
+    resize_p: 0.3
+    resize_range: [0.4, 1.0]
+    blur_p: 0.1
+
+erasure:
+  control: none                 # E5 controls: none | random | shuffled
+  enabled: true
+  nuisance: [identity, compression, resolution]   # which nuisance concepts the eraser removes: any of identity | compression | resolution
+  identity_k: 8            # number of leading ArcFace-PCA components erased (held-out grid: 8 removes the readable identity
+                           # signal at ~0.2 AUROC cost; 64 costs 4 AUROC and removes nothing more)
+  ridge: 10.0              # shrinkage of the feature covariance before whitening (saturates beyond ~10)
+  class_conditional: true  # center within real/fake so label signal is not erased
+  start_epoch: 0
+  fit_samples: 4096
+
+train:
+  seed: 0
+  epochs: 20
+  steps_per_epoch: 200
+  micro_batch: 64          # measured on RTX 4060: ViT-L/14 ~38 img/s at 2.7 GiB; ViT-B/16 ~152 img/s at 1.0 GiB (bf16 + grad ckpt)
+  accum: 2                 # effective batch = 128 (GenD)
+  lr_max: 3.0e-4
+  lr_min: 1.0e-5
+  warmup_epochs: 1
+  alpha: 0.1               # alignment weight (GenD, ViT-L/14)
+  beta: 0.5                # uniformity weight
+  workers: 4
+  val_videos: 200          # per-epoch validation on a fixed subset of 200 FF++ val videos (0 = all); final threshold uses all
+  val_every: 1             # validate every k epochs (and after the last); long runs use 5 to save time
+  eval_batch_size: 64

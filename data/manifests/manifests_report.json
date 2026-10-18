@@ -1,0 +1,619 @@
+{
+ "train_val": {
+  "rows": 150085,
+  "videos": 4757,
+  "real_rows": 25721,
+  "fake_rows": 124364,
+  "real_videos": 816,
+  "fake_videos": 3941,
+  "splits": [
+   "train",
+   "val"
+  ],
+  "errors": []
+ },
+ "eval_ffpp_test": {
+  "rows": 20475,
+  "videos": 653,
+  "real_rows": 4093,
+  "fake_rows": 16382,
+  "real_videos": 131,
+  "fake_videos": 522,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_ffpp_faceshifter": {
+  "rows": 8207,
+  "videos": 261,
+  "real_rows": 4093,
+  "fake_rows": 4114,
+  "real_videos": 131,
+  "fake_videos": 130,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_celebdf": {
+  "rows": 16095,
+  "videos": 515,
+  "real_rows": 5418,
+  "fake_rows": 10677,
+  "real_videos": 176,
+  "fake_videos": 339,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_dfdc": {
+  "rows": 70579,
+  "videos": 2238,
+  "real_rows": 25654,
+  "fake_rows": 44925,
+  "real_videos": 815,
+  "fake_videos": 1423,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_dfd": {
+  "rows": 107376,
+  "videos": 3431,
+  "real_rows": 10757,
+  "fake_rows": 96619,
+  "real_videos": 363,
+  "fake_videos": 3068,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_dfdcp": {
+  "rows": 17222,
+  "videos": 654,
+  "real_rows": 5901,
+  "fake_rows": 11321,
+  "real_videos": 230,
+  "fake_videos": 424,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_wild": {
+  "rows": 6768,
+  "videos": 174,
+  "real_rows": 3370,
+  "fake_rows": 3398,
+  "real_videos": 93,
+  "fake_videos": 81,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_aligned_224": {
+  "rows": 6000,
+  "videos": 6000,
+  "real_rows": 3000,
+  "fake_rows": 3000,
+  "real_videos": 3000,
+  "fake_videos": 3000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_aligned_512": {
+  "rows": 6000,
+  "videos": 6000,
+  "real_rows": 3000,
+  "fake_rows": 3000,
+  "real_videos": 3000,
+  "fake_videos": 3000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_CollabDiff": {
+  "rows": 2000,
+  "videos": 2000,
+  "real_rows": 1000,
+  "fake_rows": 1000,
+  "real_videos": 1000,
+  "fake_videos": 1000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_CollabDiff": {
+  "rows": 2000,
+  "videos": 2000,
+  "real_rows": 1000,
+  "fake_rows": 1000,
+  "real_videos": 1000,
+  "fake_videos": 1000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_MidJourney": {
+  "rows": 1630,
+  "videos": 1630,
+  "real_rows": 1000,
+  "fake_rows": 630,
+  "real_videos": 1000,
+  "fake_videos": 630,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_MidJourney": {
+  "rows": 1630,
+  "videos": 1630,
+  "real_rows": 1000,
+  "fake_rows": 630,
+  "real_videos": 1000,
+  "fake_videos": 630,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_whichfaceisreal": {
+  "rows": 2001,
+  "videos": 2001,
+  "real_rows": 1000,
+  "fake_rows": 1001,
+  "real_videos": 1000,
+  "fake_videos": 1001,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_whichfaceisreal": {
+  "rows": 2001,
+  "videos": 2001,
+  "real_rows": 1000,
+  "fake_rows": 1001,
+  "real_videos": 1000,
+  "fake_videos": 1001,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_styleclip": {
+  "rows": 3000,
+  "videos": 3000,
+  "real_rows": 1000,
+  "fake_rows": 2000,
+  "real_videos": 1000,
+  "fake_videos": 2000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_styleclip": {
+  "rows": 3000,
+  "videos": 3000,
+  "real_rows": 1000,
+  "fake_rows": 2000,
+  "real_videos": 1000,
+  "fake_videos": 2000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_deepfacelab": {
+  "rows": 3547,
+  "videos": 148,
+  "real_rows": 1547,
+  "fake_rows": 2000,
+  "real_videos": 49,
+  "fake_videos": 99,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_deepfacelab": {
+  "rows": 3547,
+  "videos": 148,
+  "real_rows": 1547,
+  "fake_rows": 2000,
+  "real_videos": 49,
+  "fake_videos": 99,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_heygen": {
+  "rows": 3605,
+  "videos": 101,
+  "real_rows": 2000,
+  "fake_rows": 1605,
+  "real_videos": 50,
+  "fake_videos": 51,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_heygen": {
+  "rows": 3605,
+  "videos": 101,
+  "real_rows": 2000,
+  "fake_rows": 1605,
+  "real_videos": 50,
+  "fake_videos": 51,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_sd2.1": {
+  "rows": 4000,
+  "videos": 4000,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 2000,
+  "fake_videos": 2000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_sd2.1": {
+  "rows": 4000,
+  "videos": 4000,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 2000,
+  "fake_videos": 2000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_DiT": {
+  "rows": 4000,
+  "videos": 4000,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 2000,
+  "fake_videos": 2000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_DiT": {
+  "rows": 4000,
+  "videos": 4000,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 2000,
+  "fake_videos": 2000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_pixart": {
+  "rows": 4000,
+  "videos": 4000,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 2000,
+  "fake_videos": 2000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_pixart": {
+  "rows": 4000,
+  "videos": 4000,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 2000,
+  "fake_videos": 2000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_StyleGANXL": {
+  "rows": 4000,
+  "videos": 4000,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 2000,
+  "fake_videos": 2000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_StyleGANXL": {
+  "rows": 4000,
+  "videos": 4000,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 2000,
+  "fake_videos": 2000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_simswap": {
+  "rows": 4000,
+  "videos": 1428,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 614,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_simswap": {
+  "rows": 4000,
+  "videos": 1428,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 614,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_sadtalker": {
+  "rows": 4000,
+  "videos": 1443,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 629,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_sadtalker": {
+  "rows": 4000,
+  "videos": 1443,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 629,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "train_pairing": {
+  "sources_with_real": 682,
+  "sources_with_manipulated_fake": 681,
+  "sources_with_recon": 682,
+  "fake_sources_without_real": 3
+ },
+ "ffpp_leakage": [],
+ "phash_vs_train": {
+  "ffpp_test": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 6
+  },
+  "ffpp_faceshifter": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 6
+  },
+  "celebdf": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 6
+  },
+  "dfdc": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 1,
+   "identical(<=2 bits)": 0,
+   "min_distance": 4
+  },
+  "dfd": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "dfdcp": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 10
+  },
+  "wild": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 12
+  },
+  "aligned_224": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 10
+  },
+  "aligned_512": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40_CollabDiff": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40m_CollabDiff": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 10
+  },
+  "df40_MidJourney": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 10
+  },
+  "df40m_MidJourney": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 10
+  },
+  "df40_whichfaceisreal": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40m_whichfaceisreal": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40_styleclip": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40m_styleclip": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40_deepfacelab": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 6
+  },
+  "df40m_deepfacelab": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40_heygen": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 10
+  },
+  "df40m_heygen": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40_sd2.1": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 10
+  },
+  "df40m_sd2.1": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40_DiT": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 10
+  },
+  "df40m_DiT": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 6
+  },
+  "df40_pixart": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 6
+  },
+  "df40m_pixart": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40_StyleGANXL": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40m_StyleGANXL": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 10
+  },
+  "df40_simswap": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 6
+  },
+  "df40m_simswap": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 6
+  },
+  "df40_sadtalker": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40m_sadtalker": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  }
+ },
+ "errors": []
+}

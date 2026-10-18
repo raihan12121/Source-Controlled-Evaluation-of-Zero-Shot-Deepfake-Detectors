@@ -1,0 +1,5 @@
+Datasets/DF40/DF40 test/MidJourney/MidJourney/fake\13592447708_Clean_East_Asian_female_face_face_only_shown_face_c_ba354e74-3cb4-4f63-9ad6-f40a641b558a.png
+Datasets/DF40/DF40 test/MidJourney/MidJourney/fake\13592447708_Clean_East_Asian_male_face_only_face_shown_close-up_3ad609fd-9d87-4242-9d5b-d2776a3c2c7e.png
+Datasets/DF40/DF40 test/MidJourney/MidJourney/fake\13592447708_Single_person_East_Asian_male_looking_at_the_camera_75e759ff-c23a-4679-bd68-76170370d3d1.png
+Datasets/DF40/DF40 test/MidJourney/MidJourney/fake\13592447708_Single_person_white_female_looking_at_the_camera_fa_72edc876-2d1f-41b6-b7cb-caaa907da5ab.png
+Datasets/DF40/DF40 test/MidJourney/MidJourney/fake\13592447708_Single_person_white_female_looking_at_the_camera_fa_d28fc222-bd3f-4ee6-ad9f-7af441607d82.png

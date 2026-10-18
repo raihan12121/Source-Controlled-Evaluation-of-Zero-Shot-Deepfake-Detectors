@@ -1,0 +1,110 @@
+# ==============================================================================
+# SANE-CLIP: Git Ignore Configuration for Clean Publishing
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Raw Datasets & Large Data Directories (~130+ GB)
+# ------------------------------------------------------------------------------
+# Raw video/image datasets (FF++, Celeb-DF, DFDC, DFD, DFDCP, DF40, FFHQ, etc.)
+Datasets/
+[Dd]atasets/
+[Dd]ataset/
+
+# Cropped face frames and intermediate processed images
+data/processed/
+data/processed_pilot/
+data/processed_pilot2/
+data/visual_check/
+
+# Pre-computed feature vectors (>600 MB, files up to 157 MB each)
+data/features/
+
+# Binary feature arrays & embeddings (>100 MB, e.g. identity_arcface512.npz)
+*.npz
+*.npy
+
+# ------------------------------------------------------------------------------
+# 2. External Dependencies & Cloned Repositories (~3.9 GB)
+# ------------------------------------------------------------------------------
+# Avoid submodule conflicts from embedded .git folders and third-party code
+external/
+
+# ------------------------------------------------------------------------------
+# 3. Model Weights, Checkpoints & Pretrained Backbones (>100 MB limits)
+# ------------------------------------------------------------------------------
+*.pth
+*.pt
+*.bin
+*.ckpt
+*.h5
+*.hdf5
+*.safetensors
+*.onnx
+*.pb
+*.tflite
+*.weights
+
+# ------------------------------------------------------------------------------
+# 4. Training Outputs, Run Dumps & Logs (~2.2 GB)
+# ------------------------------------------------------------------------------
+# Ignore all raw run dumps, checkpoints, and logs in outputs/
+outputs/*
+
+# Keep research tables and paper figures in outputs/
+!outputs/tables/
+!outputs/tables/**
+!outputs/figures/
+!outputs/figures/**
+
+# Exclude large zip archives in outputs/figures
+outputs/figures/*.zip
+
+# ------------------------------------------------------------------------------
+# 5. Logs, Temp Files & Shell Queues
+# ------------------------------------------------------------------------------
+*.log
+*.tmp
+*.temp
+*.bak
+outputs/_job.sh
+outputs/*.log
+outputs/*.txt
+
+# ------------------------------------------------------------------------------
+# 6. Python Environment & Bytecode Caches
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.hypothesis/
+
+# Environments & Packaging
+venv/
+.venv/
+env/
+ENV/
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Jupyter / IPython
+.ipynb_checkpoints/
+
+# ------------------------------------------------------------------------------
+# 7. OS & IDE Specific Files
+# ------------------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini

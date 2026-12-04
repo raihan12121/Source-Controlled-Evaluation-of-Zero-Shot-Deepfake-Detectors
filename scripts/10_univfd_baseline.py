@@ -32,6 +32,7 @@ FEAT_DIR = "data/features/univfd_L14"
 
 @torch.no_grad()
 def extract(visual, df, device, bs=128, workers=4):
+    workers = min(workers, int(os.environ.get("SANECLIP_MAX_WORKERS", workers)))   # memory-commit cap (Windows)
     ds = FaceDataset(df, train=False, size=224)
     out = []
     for b in DataLoader(ds, batch_size=bs, shuffle=False, num_workers=workers):

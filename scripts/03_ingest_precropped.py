@@ -172,6 +172,19 @@ DF40 = {
     "StyleGANXL": ("efs_gan", f"{T}/StyleGANXL/StyleGANXL/cdf", "cdf", False),
     "simswap": ("fs", f"{T}/simswap/cdf/frames", "cdf", True),
     "sadtalker": ("fr", f"{T}/sadtalker/cdf/frames", "cdf", True),
+    # --- 12 more methods (added 2026-10-25); same conventions as the first 12, Celeb-DF domain only ('cdf' subfolder)
+    "SiT": ("efs_diffusion", f"{T}/SiT/SiT/cdf", "cdf", False),
+    "StyleGAN3": ("efs_gan", f"{T}/StyleGAN3/StyleGAN3/cdf", "cdf", False),
+    "e4e": ("fe", f"{T}/e4e/e4e/e4e/cdf", "cdf", False),                  # fakes are the GAN inversions in <Celeb|YouTube>-real/inversions
+    "blendface": ("fs", f"{T}/blendface/blendface/cdf/frames", "cdf", True),
+    "facedancer": ("fs", f"{T}/facedancer/cdf/frames", "cdf", True),
+    "fsgan": ("fs", f"{T}/fsgan/cdf/frames", "cdf", True),
+    "inswap": ("fs", f"{T}/inswap/cdf/frames", "cdf", True),
+    "uniface": ("fs", f"{T}/uniface/uniface/cdf/frames", "cdf", True),
+    "fomm": ("fr", f"{T}/fomm/cdf/frames", "cdf", True),
+    "lia": ("fr", f"{T}/lia/cdf/frames", "cdf", True),
+    "tpsm": ("fr", f"{T}/tpsm/cdf/frames", "cdf", True),
+    "wav2lip": ("fr", f"{T}/wav2lip/cdf/frames", "cdf", True),
 }
 
 
@@ -188,7 +201,7 @@ def sample(files, cap, rng):
     return [files[i] for i in idx]
 
 
-def run_df40(cap):
+def run_df40(cap, only=None):
     rng = np.random.default_rng(0)
     sel_rows, plans = [], []
     # shared real pool for the 'cdf' methods (Celeb + YouTube real frames), sampled once
@@ -197,6 +210,8 @@ def run_df40(cap):
     pool_sel = sample(pool, cap, rng)
     print(f"DF40 shared Celeb-DF real pool: {len(pool)} images -> {len(pool_sel)} selected", flush=True)
     for m, (cat, froot, rspec, video_level) in DF40.items():
+        if only and m not in only:
+            continue
         fakes = sample(walk_imgs(froot), cap, np.random.default_rng(sum(map(ord, m))))  # deterministic per-method seed
         if rspec == "cdf":
             reals = [(sub, f, f"{REAL_CDF}/{'Celeb-real' if sub == 'Celeb' else 'YouTube-real'}/frames") for sub, f in pool_sel]
@@ -244,10 +259,15 @@ def run_df40(cap):
     with open("data/lists/df40_unreadable.txt", "w") as f:
         f.write("\n".join(sorted(set(UNREADABLE))))
     print(f"unreadable DF40 source files skipped: {len(set(UNREADABLE))} (listed in data/lists/df40_unreadable.txt)")
+    keep_old = []
+    if only and os.path.exists("data/lists/df40_selected.csv"):
+        import pandas as _pd
+        old = _pd.read_csv("data/lists/df40_selected.csv")
+        keep_old = old[~old.method.isin(only)].to_dict("records")
     with open("data/lists/df40_selected.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["method", "label", "src_path", "std_path"])
         w.writeheader()
-        w.writerows(sel_rows)
+        w.writerows(keep_old + sel_rows)
     print(f"wrote data/lists/df40_selected.csv ({len(sel_rows)} rows)")
 
 
@@ -255,13 +275,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--which", nargs="+", default=["dfdcp", "wild", "df40"], choices=["dfdcp", "wild", "df40"])
     ap.add_argument("--cap", type=int, default=2000, help="max images per class per DF40 method")
+    ap.add_argument("--methods", nargs="*", default=None, help="process only these DF40 methods (default: all)")
     a = ap.parse_args()
     if "dfdcp" in a.which:
         run_dfdcp()
     if "wild" in a.which:
         run_wild()
     if "df40" in a.which:
-        run_df40(a.cap)
+        run_df40(a.cap, set(a.methods) if a.methods else None)
 
 
 if __name__ == "__main__":

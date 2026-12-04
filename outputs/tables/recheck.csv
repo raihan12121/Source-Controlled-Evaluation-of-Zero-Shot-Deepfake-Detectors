@@ -1,0 +1,90 @@
+phase,claim,stated,recomputed,ok
+1,"leak v2 all, celebdf",0.61,0.6063,True
+1,"leak v2 all, df40_sadtalker",0.67,0.6653,True
+1,"leak v2 all, df40_wav2lip",0.74,0.7388,True
+1,"leak v2 all, df40_simswap",0.76,0.7569,True
+1,"leak v2 all, df40_deepfacelab",0.72,0.716,True
+1,"leak Table 1 all, celebdf",0.48,0.4768,True
+1,"leak Table 1 all, df40_sadtalker",0.82,0.8246,True
+1,"leak Table 1 all, df40_wav2lip",0.85,0.8468,True
+1,"leak Table 1 all, df40_simswap",0.84,0.836,True
+1,"leak Table 1 all, df40_deepfacelab",0.69,0.6944,True
+1,number of test sets,30,30.0,True
+1,clean set v2 (<0.70),"celebdf,df40_fsgan,df40_sadtalker,dfd,dfdc,dfdcp","celebdf,df40_fsgan,df40_sadtalker,dfd,dfdc,dfdcp",True
+1,clean set Table 1 (<0.70),"celebdf,df40_deepfacelab,df40_fsgan,dfd,dfdc,dfdcp","celebdf,df40_deepfacelab,df40_fsgan,dfd,dfdc,dfdcp",True
+1,"sets >= 0.70, v2",24,24.0,True
+1,"sets >= 0.70, Table 1",24,24.0,True
+1,"sets >= 0.85, v2",16,16.0,True
+1,"sets >= 0.85, Table 1",16,16.0,True
+1,DFDCP permutation p,0.1,0.098,True
+1,"CI straddles 0.70: dfdc,deepfacelab,sadtalker,fsgan","df40_deepfacelab,df40_fsgan,df40_sadtalker,dfdc","df40_deepfacelab,df40_fsgan,df40_sadtalker,dfdc",True
+1,AUROC matrix cell L14 A1 / celebdf = mean of 3 seeds from raw preds,0.9402375525163136,0.9402,True
+1,rank agreement all 24 (Table 1),0.83,0.8348,True
+1,rank agreement all 24 (v2),0.83,0.8278,True
+1,rank agreement paper top 9 (Table 1),0.27,0.2667,True
+1,head-to-head flips/p/Holm/BH/flip&Holm (v1),"(12, 18, 5, 11, 3)","(12, 18, 5, 11, 3)",True
+1,head-to-head flips/p/Holm/BH/flip&Holm (v2),"(12, 15, 5, 9, 2)","(12, 15, 5, 9, 2)",True
+1,pair-min: methods pixel-identical,17,17.0,True
+1,pair-min changed methods: mean |change| (points),1.7,1.7137,True
+1,largest single counterfactual change,UnivFD linear / MidJourney,UnivFD linear / MidJourney,True
+1,injection JPEG responses surviving Holm,23,23.0,True
+1,"mean |JPEG response|, base >= 0.74 (18 detectors)",11.2,11.2298,True
+1,detectors with base >= 0.74,18,18.0,True
+1,"median per-set CI width, df40_heygen",19.0,18.9965,True
+1,"median per-set CI width, df40_deepfacelab",16.2,16.2493,True
+1,"median per-set CI width, wild",12.5,12.4575,True
+1,"median per-set CI width, dfdcp",11.5,11.5065,True
+1,"median per-set CI width, celebdf",9.5,9.4682,True
+2,dropping file size: mean |change| over 53 sets,0.007,0.0067,True
+2,dropping file size: number of sets,53,53.0,True
+2,dropping file size: largest set,df40_DiT,df40_DiT,True
+2,dropping file size: largest change,0.054,0.0544,True
+2,DFDC videos,2238,2238.0,True
+2,Celeb-DF test real videos,176,176.0,True
+2,Celeb-DF++ real videos,173,173.0,True
+2,Celeb-DF test reals shared with Celeb-DF++ reals,173,173.0,True
+3,SBI Celeb-DF harness video AUROC,0.85,0.8499,True
+3,SBI Celeb-DF official video AUROC,0.928,0.9279,True
+3,"official - harness on Celeb-DF, median (points)",2.3,2.3,True
+3,"official - harness on Celeb-DF, min (points)",0.5,0.5,True
+3,"official - harness on Celeb-DF, max (points)",11.4,11.4,True
+3,"SBI official - harness, mean over 29 other sets",-1.1,-1.1479,True
+3,"non-SBI official - harness, mean over 29 other sets",0.7,0.7052,True
+3,"non-SBI official - harness, mean over Celeb-DF++",1.9,1.878,True
+3,number of 'other' sets,29,29.0,True
+3,SBI official - harness range over 29 other sets,-12.8 to +6.6,-12.8 to +6.6,True
+3,SBI Celeb-DF++: face-swap sets up / reenactment sets down / min,6 of 7 / 14 of 14 / -29.8,6 of 7 / 14 of 14 / -29.8,True
+3,Celeb-DF official crop: CI excludes 0 (of 16),10 of 16,10 of 16,True
+3,"video - frame AUROC, mean over the 19 video sets (points)",2.7,2.6796,True
+3,"video - frame AUROC, mean over all 720 cells (points)",1.7,1.6971,True
+3,frame vs video detector ranking Spearman,0.993,0.993,True
+3,sets keeping >= 10 of 38 features with |SMD| > 0.1,17 of 30,17 of 30,True
+3,caliper 0.1/0.2/0.5: max range of kept share (points),2.2,2.2,True
+3,logistic probe separates matched sets (of 26),22 of 26,22 of 26,True
+4,E1 DaGAN control,0.802,0.8025,True
+4,E1 AniTalker control / real-vs-fake,0.748/0.571,0.748/0.571,True
+4,E1 square sets: control range,0.736-0.873,0.736-0.873,True
+4,E1 control null95 range,0.51-0.54,0.51-0.54,True
+4,E1 largest drop without file size,0.039,0.0395,True
+4,E2 cells,572,572.0,True
+4,E2 correlation of changes,0.93,0.9299,True
+4,E2 mean |change| identity / video,2.29/2.52,2.29/2.52,True
+4,E2 matched ranking Kendall tau,0.957,0.9567,True
+4,"E3 strongest dose, reals: CI excl. 0 (of 192)",170,170.0,True
+4,"E3 strongest dose, reals: mean |d|",9.1,9.136,True
+4,"E3 strongest dose, fakes: CI excl. 0 (of 192)",162,162.0,True
+4,"E3 strongest dose, fakes: mean |d|",9.6,9.6233,True
+4,"E3 strongest dose, both: CI excl. 0 (of 192)",138,138.0,True
+4,"E3 strongest dose, both: mean |d|",5.7,5.739,True
+4,E3 JPEG fakes arm |Spearman| = 1 (of 24),15,15.0,True
+4,E4 border mean / clean / leaky,-2.9/-1.7/-3.2,-2.9/-1.7/-3.2,True
+4,E4 center mean / clean / leaky,-1.0/-0.5/-1.2,-1.0/-0.5/-1.2,True
+4,E4 set-level Spearman border view vs border leak,-0.29,-0.2872,True
+4,E4 DFDC border change,-2.4,-2.4151,True
+4,E4 CNN detectors,13,13.0,True
+4,E4 CNN-mean Spearman,-0.53,-0.5279,True
+4,E4 L14 A1 / DFDC border view AUROC from raw preds,0.8007,0.8007,True
+4,E4 L14 A1 / DFDC full AUROC from raw preds,0.8694,0.8694,True
+4,"E6 differences to A1, A2 sd15 negatives","(7.0, -5.7, 6.6, 2.6, 11.7, -1.5)","(7.0, -5.7, 6.6, 2.6, 11.7, -1.5)",True
+4,"E6 differences to A1, A2 vq negatives","(-4.9, -2.0, 19.3, 3.8, 5.8, -1.0)","(-4.9, -2.0, 19.3, 3.8, 5.8, -1.0)",True
+4,E6 seeds per variant,"3,3,3","3,3,3",True

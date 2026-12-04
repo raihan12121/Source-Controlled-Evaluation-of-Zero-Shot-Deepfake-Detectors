@@ -15,6 +15,11 @@ data/processed/
 data/processed_pilot/
 data/processed_pilot2/
 data/visual_check/
+# Phase 3 official-geometry crops and Phase 4 E1/E4 crops (dataset-derived, regenerable)
+data/processed_official/
+data/processed_phase4/
+# Downloaded autoencoder weights (Phase 4 / E6)
+data/models/
 
 # Pre-computed feature vectors (>600 MB, files up to 157 MB each)
 data/features/

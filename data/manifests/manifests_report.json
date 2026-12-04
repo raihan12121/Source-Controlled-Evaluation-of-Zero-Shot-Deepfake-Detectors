@@ -408,6 +408,294 @@
   ],
   "errors": []
  },
+ "eval_df40_SiT": {
+  "rows": 4000,
+  "videos": 4000,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 2000,
+  "fake_videos": 2000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_SiT": {
+  "rows": 4000,
+  "videos": 4000,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 2000,
+  "fake_videos": 2000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_StyleGAN3": {
+  "rows": 4000,
+  "videos": 4000,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 2000,
+  "fake_videos": 2000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_StyleGAN3": {
+  "rows": 4000,
+  "videos": 4000,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 2000,
+  "fake_videos": 2000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_e4e": {
+  "rows": 4000,
+  "videos": 4000,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 2000,
+  "fake_videos": 2000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_e4e": {
+  "rows": 4000,
+  "videos": 4000,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 2000,
+  "fake_videos": 2000,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_blendface": {
+  "rows": 4000,
+  "videos": 1426,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 612,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_blendface": {
+  "rows": 4000,
+  "videos": 1426,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 612,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_facedancer": {
+  "rows": 4000,
+  "videos": 1432,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 618,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_facedancer": {
+  "rows": 4000,
+  "videos": 1432,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 618,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_fsgan": {
+  "rows": 4000,
+  "videos": 1409,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 595,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_fsgan": {
+  "rows": 4000,
+  "videos": 1409,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 595,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_inswap": {
+  "rows": 4000,
+  "videos": 1235,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 421,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_inswap": {
+  "rows": 4000,
+  "videos": 1235,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 421,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_uniface": {
+  "rows": 4000,
+  "videos": 1416,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 602,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_uniface": {
+  "rows": 4000,
+  "videos": 1416,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 602,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_fomm": {
+  "rows": 4000,
+  "videos": 1432,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 618,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_fomm": {
+  "rows": 4000,
+  "videos": 1432,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 618,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_lia": {
+  "rows": 4000,
+  "videos": 1435,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 621,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_lia": {
+  "rows": 4000,
+  "videos": 1435,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 621,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_tpsm": {
+  "rows": 4000,
+  "videos": 1436,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 622,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_tpsm": {
+  "rows": 4000,
+  "videos": 1436,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 622,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40_wav2lip": {
+  "rows": 4000,
+  "videos": 1451,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 637,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
+ "eval_df40m_wav2lip": {
+  "rows": 4000,
+  "videos": 1451,
+  "real_rows": 2000,
+  "fake_rows": 2000,
+  "real_videos": 814,
+  "fake_videos": 637,
+  "splits": [
+   "test"
+  ],
+  "errors": []
+ },
  "train_pairing": {
   "sources_with_real": 682,
   "sources_with_manipulated_fake": 681,
@@ -613,6 +901,150 @@
    "near_duplicates(<=4 bits)": 0,
    "identical(<=2 bits)": 0,
    "min_distance": 8
+  },
+  "df40_SiT": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 10
+  },
+  "df40m_SiT": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 10
+  },
+  "df40_StyleGAN3": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40m_StyleGAN3": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40_e4e": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40m_e4e": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40_blendface": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40m_blendface": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40_facedancer": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40m_facedancer": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40_fsgan": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 6
+  },
+  "df40m_fsgan": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 10
+  },
+  "df40_inswap": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 10
+  },
+  "df40m_inswap": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40_uniface": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40m_uniface": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40_fomm": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 10
+  },
+  "df40m_fomm": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 10
+  },
+  "df40_lia": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40m_lia": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 10
+  },
+  "df40_tpsm": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40m_tpsm": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40_wav2lip": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 8
+  },
+  "df40m_wav2lip": {
+   "checked": 400,
+   "near_duplicates(<=4 bits)": 0,
+   "identical(<=2 bits)": 0,
+   "min_distance": 10
   }
  },
  "errors": []

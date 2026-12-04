@@ -66,10 +66,13 @@ def make(task):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--methods", nargs="*", default=None, help="only these DF40 methods (default: all)")
     a = ap.parse_args()
     sel = pd.read_csv("data/lists/df40_selected.csv")
     std2src = dict(zip(sel.std_path, sel.src_path))
     for m in sorted(sel.method.unique()):
+        if a.methods and m not in a.methods:
+            continue
         man = pd.read_csv(f"data/manifests/eval_df40_{m}.csv", dtype=str)
         side_real = int(np.median(np.minimum(man[man.label == "0"].orig_w.astype(int), man[man.label == "0"].orig_h.astype(int))))
         side_fake = int(np.median(np.minimum(man[man.label == "1"].orig_w.astype(int), man[man.label == "1"].orig_h.astype(int))))

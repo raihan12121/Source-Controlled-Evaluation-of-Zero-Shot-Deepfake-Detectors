@@ -32,6 +32,10 @@ erasure:
   start_epoch: 0
   fit_samples: 4096
 
+leak:                       # source-invariance penalty: logit decorrelated from low-level source statistics given the label
+  enabled: false
+  lambda: 1.0
+
 train:
   seed: 0
   epochs: 20

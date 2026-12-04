@@ -17,16 +17,16 @@ Zero-shot cross-dataset deepfake detection is typically benchmarked using single
 2. **Do proposed components provide real causal gains?** Method papers frequently introduce complex modules (adapters, alignment objectives, concept erasers) without ablation controls that test whether the gains survive when the module is replaced with a meaningless control.
 
 This repository provides the complete implementation, evaluation suite, and audit protocol for:
-**"Source-Controlled Evaluation of Zero-Shot Deepfake Detectors: What a Strong CLIP Baseline Does and Does Not Gain from Nuisance Erasure and Reconstruction Negatives"** (originally developed under project codename *SANE-CLIP*).
+**"Source-Controlled Evaluation of Zero-Shot Deepfake Detectors: What a Strong CLIP Baseline Does and Does Not Gain from Nuisance Erasure and Reconstruction Negatives"** (originally developed under project codename _SANE-CLIP_).
 
 ---
 
 ## 🔬 Key Scientific Findings
 
-* **Source-Only Shortcut Audit:** A gradient-boosted classifier using only file metadata and low-level pixel statistics (never looking at facial forgery features) separates real from fake on **11 of 12 DF40 subsets** and on **WildDeepfake** (pixel statistics AUROC $0.82$–$0.995$). In contrast, Celeb-DF ($0.45$), DFDCP ($0.44$), DFD ($0.53$), and DF40-DeepFaceLab ($0.57$) are source-clean.
-* **Controlled Evaluation of Nuisance Erasure (LEACE):** We implemented closed-form linear concept erasure (ridge-shrunk, class-conditional LEACE) to erase identity (ArcFace PCA), JPEG compression, and image resizing. **Controls (random concept erasure and shuffled identity erasure) reproduce the same gains**, proving that linear erasure is not the causal driver of cross-dataset generalization.
-* **Reconstruction Negatives (SD-VAE):** Introducing Stable-Diffusion-1.5 VAE reconstruction negatives in training provides consistent, large gains on latent-diffusion and reconstruction benchmarks (CollabDiff $+20.0$, StyleCLIP $+8.9$, WhichFaceIsReal $+18.1$, Aligned-512 $+9.3$ AUROC), but has zero net effect on source-clean sets and introduces slight degradations on face-swap/reenactment sets (FaceShifter $-3.0$, SadTalker $-7.4$).
-* **Baseline Reproduction:** Reproduces the state-of-the-art GenD LayerNorm-only CLIP ViT-L/14 baseline ($0.946$ AUROC on Celeb-DF v2, $0.888$ on DFDC).
+- **Source-Only Shortcut Audit:** A gradient-boosted classifier using only file metadata and low-level pixel statistics (never looking at facial forgery features) separates real from fake on **11 of 12 DF40 subsets** and on **WildDeepfake** (pixel statistics AUROC $0.82$–$0.995$). In contrast, Celeb-DF ($0.45$), DFDCP ($0.44$), DFD ($0.53$), and DF40-DeepFaceLab ($0.57$) are source-clean.
+- **Controlled Evaluation of Nuisance Erasure (LEACE):** We implemented closed-form linear concept erasure (ridge-shrunk, class-conditional LEACE) to erase identity (ArcFace PCA), JPEG compression, and image resizing. **Controls (random concept erasure and shuffled identity erasure) reproduce the same gains**, proving that linear erasure is not the causal driver of cross-dataset generalization.
+- **Reconstruction Negatives (SD-VAE):** Introducing Stable-Diffusion-1.5 VAE reconstruction negatives in training provides consistent, large gains on latent-diffusion and reconstruction benchmarks (CollabDiff $+20.0$, StyleCLIP $+8.9$, WhichFaceIsReal $+18.1$, Aligned-512 $+9.3$ AUROC), but has zero net effect on source-clean sets and introduces slight degradations on face-swap/reenactment sets (FaceShifter $-3.0$, SadTalker $-7.4$).
+- **Baseline Reproduction:** Reproduces the state-of-the-art GenD LayerNorm-only CLIP ViT-L/14 baseline ($0.946$ AUROC on Celeb-DF v2, $0.888$ on DFDC).
 
 ---
 
@@ -34,19 +34,19 @@ This repository provides the complete implementation, evaluation suite, and audi
 
 Detectors evaluated on our standardized crops across 17 benchmark sets, partitioned at the source-only control threshold of $0.70$ AUROC:
 
-| Detector | Clean Sets Mean AUROC (Rank) | Leaky Sets Mean AUROC (Rank) | Overall Clean Profile |
-| :--- | :---: | :---: | :--- |
-| **CLIP ViT-L/14 Baseline (GenD recipe)** | **.924 (1)** | .782 (3) | Strongest on clean benchmarks |
-| **+ Reconstruction Negatives (ViT-L/14)** | .917 (3) | **.822 (1)** | Dominates diffusion/reconstructions |
-| **Forensics Adapter** (CVPR 2025) | .918 (2) | .709 (6) | Strong on face-swaps; drops on synthetic |
-| **Effort** (ICML 2025) | .898 (4) | .816 (2) | Balanced generalizer across sets |
-| **CLIP ViT-B/16 Baseline** | .862 (5) | .726 (5) | Lightweight development backbone |
-| **SBI** (CVPR 2022) | .826 (6) | .638 (9) | Self-blended training baseline |
-| **Xception** (DeepfakeBench) | .763 (7) | .681 (7) | Classical supervised CNN |
-| **UnivFD (Linear Probe)** (CVPR 2023) | .752 (8) | .781 (4) | Frozen-feature linear head |
-| **UnivFD (kNN Probe)** | .648 (9) | .643 (8) | Nearest-neighbor retrieval |
+| Detector                                  | Clean Sets Mean AUROC (Rank) | Leaky Sets Mean AUROC (Rank) | Overall Clean Profile                    |
+| :---------------------------------------- | :--------------------------: | :--------------------------: | :--------------------------------------- |
+| **CLIP ViT-L/14 Baseline (GenD recipe)**  |         **.924 (1)**         |           .782 (3)           | Strongest on clean benchmarks            |
+| **+ Reconstruction Negatives (ViT-L/14)** |           .917 (3)           |         **.822 (1)**         | Dominates diffusion/reconstructions      |
+| **Forensics Adapter** (CVPR 2025)         |           .918 (2)           |           .709 (6)           | Strong on face-swaps; drops on synthetic |
+| **Effort** (ICML 2025)                    |           .898 (4)           |           .816 (2)           | Balanced generalizer across sets         |
+| **CLIP ViT-B/16 Baseline**                |           .862 (5)           |           .726 (5)           | Lightweight development backbone         |
+| **SBI** (CVPR 2022)                       |           .826 (6)           |           .638 (9)           | Self-blended training baseline           |
+| **Xception** (DeepfakeBench)              |           .763 (7)           |           .681 (7)           | Classical supervised CNN                 |
+| **UnivFD (Linear Probe)** (CVPR 2023)     |           .752 (8)           |           .781 (4)           | Frozen-feature linear head               |
+| **UnivFD (kNN Probe)**                    |           .648 (9)           |           .643 (8)           | Nearest-neighbor retrieval               |
 
-*Detailed per-dataset tables and ablation ladders are available in [`outputs/tables/T8_baselines.md`](outputs/tables/T8_baselines.md) and [`outputs/tables/T_audit.md`](outputs/tables/T_audit.md).*
+_Detailed per-dataset tables and ablation ladders are available in [`outputs/tables/T8_baselines.md`](outputs/tables/T8_baselines.md) and [`outputs/tables/T_audit.md`](outputs/tables/T_audit.md)._
 
 ---
 
@@ -82,6 +82,7 @@ Detectors evaluated on our standardized crops across 17 benchmark sets, partitio
 ```
 
 ### Key Training Principles:
+
 1. **LayerNorm-Only Tuning:** Only affine LayerNorm parameters ($\approx 40\text{k}$ for B/16, $\approx 103\text{k}$ for L/14) are fine-tuned, preserving CLIP's zero-shot geometry while preventing catastrophic overfitting.
 2. **Same-Source Pairing:** Batches enforce $50\%$ same-source real/fake pairs, penalizing the model from relying on background/context shortcuts.
 3. **Reconstruction Negatives:** $20\%$ of training slots replace fakes with real images reconstructed via Stable Diffusion 1.5 VAE (`sd-vae-ft-mse`) without denoising.
@@ -233,6 +234,7 @@ python scripts/08_evaluate_all.py --ckpt outputs/L14_A1_seed0/best_model.pt --se
 ## 🛡️ Leakage Auditing & Quality Controls
 
 To prevent data contamination and spurious shortcuts:
+
 1. **Perceptual Hash Auditing:** Every batch of train crops is verified against evaluation sets via perceptual hashing (`imagehash.phash`) with minimum Hamming distance constraints.
 2. **Video-Level Split Isolation:** Video IDs and actor identities never bridge training, validation, or test partitions.
 3. **No Quality-Biased Filtering:** Frames are sampled uniformly without Laplacian sharpness filtering (which was proven to disproportionately drop low-quality real frames, introducing artificial class bias).

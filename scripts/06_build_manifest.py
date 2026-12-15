@@ -25,7 +25,8 @@ from saneclip.data.manifest import check_leakage, validate  # noqa: E402
 
 P = "data/processed"
 DF40_METHODS = ["CollabDiff", "MidJourney", "whichfaceisreal", "styleclip", "deepfacelab", "heygen", "sd2.1", "DiT",
-                "pixart", "StyleGANXL", "simswap", "sadtalker"]
+                "pixart", "StyleGANXL", "simswap", "sadtalker",
+                "SiT", "StyleGAN3", "e4e", "blendface", "facedancer", "fsgan", "inswap", "uniface", "fomm", "lia", "tpsm", "wav2lip"]
 
 
 def rd(p):

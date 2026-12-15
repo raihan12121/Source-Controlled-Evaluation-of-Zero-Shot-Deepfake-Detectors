@@ -15,7 +15,7 @@ from torch.utils.data import DataLoader
 
 from .data.dataset import FaceDataset
 from .data.sampler import PairedBatchSampler
-from .losses import alignment_loss, uniformity_loss
+from .losses import alignment_loss, leak_decorrelation_loss, uniformity_loss
 from .metrics import summarize, threshold_at_fpr, video_aggregate
 
 
@@ -39,6 +39,7 @@ def seed_everything(seed: int) -> None:
 
 @torch.no_grad()
 def predict(model, ds: FaceDataset, device, batch_size: int = 64, workers: int = 0) -> np.ndarray:
+    workers = min(workers, int(os.environ.get("SANECLIP_MAX_WORKERS", workers)))   # Windows memory-commit limit: cap loader processes
     model.eval()
     out = []
     for b in DataLoader(ds, batch_size=batch_size, shuffle=False, num_workers=workers):
@@ -125,8 +126,10 @@ def train(cfg: dict, model, train_df, val_df, out_dir: str, device, root: str = 
     seed_everything(t["seed"])
     os.makedirs(out_dir, exist_ok=True)
     model.to(device)
+    lcfg = cfg.get("leak", {})
+    lam_leak = float(lcfg.get("lambda", 0.0)) if lcfg.get("enabled", False) else 0.0
     ds = FaceDataset(train_df, train=True, size=cfg["data"]["size"], aug=cfg["data"].get("aug"), root=root,
-                     identity_vecs=identity_vecs)
+                     identity_vecs=identity_vecs, leak_feats=lam_leak > 0)
     sampler = PairedBatchSampler(
         train_df, t["micro_batch"], t["steps_per_epoch"] * t["accum"],
         cfg["data"]["paired_frac"], cfg["data"]["recon_frac"], t["seed"],
@@ -173,7 +176,7 @@ def train(cfg: dict, model, train_df, val_df, out_dir: str, device, root: str = 
                                 workers=t.get("workers", 0), ridge=ecfg.get("ridge", 0.0),
                                 control=ecfg.get("control", "none"))
         model.train()
-        it, run = iter(loader), {"ce": 0.0, "al": 0.0, "un": 0.0}
+        it, run = iter(loader), {"ce": 0.0, "al": 0.0, "un": 0.0, "lk": 0.0}
         for _ in range(t["steps_per_epoch"]):
             for g in opt.param_groups:
                 g["lr"] = lr_at(step)
@@ -184,9 +187,11 @@ def train(cfg: dict, model, train_df, val_df, out_dir: str, device, root: str = 
                     logit, z = model(x, return_features=True)
                 ce = F.binary_cross_entropy_with_logits(logit.float(), y)
                 al, un = alignment_loss(z, y.long()), uniformity_loss(z)
-                loss = (ce + t["alpha"] * al + t["beta"] * un) / t["accum"]
+                lk = leak_decorrelation_loss(logit, b["leak"].to(device), y.long()) if lam_leak > 0 else ce.new_zeros(())
+                loss = (ce + t["alpha"] * al + t["beta"] * un + lam_leak * lk) / t["accum"]
                 loss.backward()
                 run["ce"] += ce.item() / t["accum"]; run["al"] += al.item() / t["accum"]; run["un"] += un.item() / t["accum"]
+                run["lk"] += lk.item() / t["accum"]
             torch.nn.utils.clip_grad_norm_(params, 1.0)
             opt.step(); opt.zero_grad(set_to_none=True); step += 1
         n = t["steps_per_epoch"]

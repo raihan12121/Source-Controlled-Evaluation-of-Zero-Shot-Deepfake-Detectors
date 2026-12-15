@@ -31,6 +31,13 @@ VARIANTS = {
                    "erasure.class_conditional=false"],
     "A5": ERASE + ["data.paired_frac=0.5", "data.recon_frac=0.2", "erasure.nuisance=[identity,compression,resolution]",
                    "erasure.class_conditional=true"],
+    # WP3: reconstruction negatives with their high frequencies replaced by those of the real frame (frequency-matched)
+    "A2F": NOERASE + ["data.paired_frac=0.5", "data.recon_frac=0.2", "data.aug.recon_hf_swap=true", "data.aug.recon_hf_cutoff=0.25"],
+    # WP4: source-invariance penalty (logit decorrelated from low-level source statistics given the label)
+    "A1S": NOERASE + ["data.paired_frac=0.5", "data.recon_frac=0.0", "leak.enabled=true", "leak.lambda=1.0"],
+    "A2S": NOERASE + ["data.paired_frac=0.5", "data.recon_frac=0.2", "leak.enabled=true", "leak.lambda=1.0"],
+    "A2FS": NOERASE + ["data.paired_frac=0.5", "data.recon_frac=0.2", "data.aug.recon_hf_swap=true",
+                       "data.aug.recon_hf_cutoff=0.25", "leak.enabled=true", "leak.lambda=1.0"],
     # E5 controls (all share A3's recipe unless stated)
     "C1": ERASE + ["data.paired_frac=0.5", "data.recon_frac=0.2", "erasure.nuisance=[identity]", "erasure.class_conditional=false",
                    "erasure.control=random"],      # erase a random concept of the same size

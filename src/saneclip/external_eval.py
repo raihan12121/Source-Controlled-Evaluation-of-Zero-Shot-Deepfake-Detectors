@@ -27,7 +27,14 @@ def all_eval_sets() -> list[str]:
 
 @torch.no_grad()
 def score_manifest(score_fn, df: pd.DataFrame, device, batch_size: int = 64, workers: int = 2) -> np.ndarray:
-    ds = FaceDataset(df, train=False, size=224)
+    import os
+    workers = min(workers, int(os.environ.get("SANECLIP_MAX_WORKERS", workers)))   # memory-commit cap (Windows)
+    size = int(os.environ.get("SANECLIP_EVAL_SIZE", 224))
+    if "geom_kind" in df.columns:   # Phase 3.1: official crops cut on the fly from stored geometry (saneclip.official_crops)
+        from .official_crops import OfficialCropDataset
+        ds = OfficialCropDataset(df, df.geom_kind.iloc[0], size)
+    else:
+        ds = FaceDataset(df, train=False, size=size)
     out = []
     for b in DataLoader(ds, batch_size=batch_size, shuffle=False, num_workers=workers):
         s = score_fn(b["image"].to(device))
@@ -37,13 +44,22 @@ def score_manifest(score_fn, df: pd.DataFrame, device, batch_size: int = 64, wor
 
 def evaluate_method(method: str, out_dir: str, score_fn, device, sets=None, batch_size: int = 64, workers: int = 2,
                     max_rows: int = 0) -> pd.DataFrame:
-    """Writes <out_dir>/<set>.json and a merged summary.csv; returns the summary."""
+    """Writes <out_dir>/<set>.json and a merged summary.csv; returns the summary.
+
+    Phase 3.1 (official-preprocessing check) overrides, all unset by default so the paper's runs are unchanged:
+      SANECLIP_MANIFEST_DIR  read eval_<set>.csv from this folder instead of data/manifests
+      SANECLIP_EVAL_SIZE     size the crops are resized to before score_fn (default 224)
+      SANECLIP_EVAL_OUT      write to <this>/<method> instead of out_dir
+    """
+    man_dir = os.environ.get("SANECLIP_MANIFEST_DIR", "data/manifests")
+    if os.environ.get("SANECLIP_EVAL_OUT"):
+        out_dir = os.path.join(os.environ["SANECLIP_EVAL_OUT"], method)
     os.makedirs(out_dir, exist_ok=True)
     src = {}
     if os.path.exists("outputs/E1_source_only/source_only.csv"):
         src = {r["set"]: r for r in pd.read_csv("outputs/E1_source_only/source_only.csv").to_dict("records")}
     for name in sets or all_eval_sets():
-        df = pd.read_csv(f"data/manifests/eval_{name}.csv", dtype={"video_id": str, "source_video_id": str})
+        df = pd.read_csv(f"{man_dir}/eval_{name}.csv", dtype={"video_id": str, "source_video_id": str})
         if max_rows and len(df) > max_rows:
             df = pd.concat([g.sample(min(len(g), max_rows // 2), random_state=0) for _, g in df.groupby("label")])
         scores = score_manifest(score_fn, df, device, batch_size, workers)

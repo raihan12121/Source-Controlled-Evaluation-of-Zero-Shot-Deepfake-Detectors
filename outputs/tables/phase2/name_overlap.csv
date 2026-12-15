@@ -1,0 +1,5 @@
+a,b,n_a,n_b,shared
+Celeb-DF test reals,DF40 shared Celeb-DF reals,176,814,163
+Celeb-DF test reals,Celeb-DF++ reals,176,173,173
+DF40 shared Celeb-DF reals,Celeb-DF++ reals,814,173,161
+Celeb-DF test reals,source videos of DF40 face-swap/reenact fakes,176,323,62

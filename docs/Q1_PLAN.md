@@ -1,5 +1,23 @@
 # Plan to bring the paper to Q1 level
 
+## STATUS (updated 2026-10-26: ALL EXPERIMENTS DONE; see paper/draft_v3.md and outputs/tables/full_audit.md)
+Final audit over 24 detectors x 30 sets: coarse ranking robust (Spearman 0.83 clean vs leaky), fine ranking among the 9 strongest not (0.27 [0.03, 0.63]); leak dependence significant for UnivFD, A2 recon, Forensics Adapter; matching leaves rankings intact (tau 0.86-0.97); reconstruction negatives help synthesis/editing, not face-swap/reenactment. Celeb-DF++ and Deepfake-Eval-2024 not obtained.
+
+## OLDER STATUS (2026-10-19)
+| work package | status | key result |
+|---|---|---|
+| WP1 counterfactual | DONE | Matching does not remove the leak (source-only stays 0.68-0.99: DF40 reals come from other datasets). Detector AUROCs move 4.5-9.6 points on average, up to 35 on single sets; rankings stable (Kendall tau 0.94-1.00). **Gate G1: the "rankings change" claim fails; "absolute DF40 scores are unreliable" holds.** |
+| WP2 leak probes | DONE | 5 feature groups x 57 set variants; border-only probe (no face) 0.72-0.99 on leaky DF40 sets, 0.79 on WildDeepfake |
+| WP3 mechanism | RUNNING | VAE reconstructions carry extra high-frequency energy (83% of pairs). A2f (frequency-matched) ViT-B/16 x3 seeds training. Overlap: Dual Data Alignment (NeurIPS 2025) already reported frequency misalignment of reconstructions. |
+| WP4 ranking statistics | DONE | Fixed-effects leak dependence: UnivFD linear +4.3, UnivFD kNN +2.5, A2 recon +1.5, Forensics Adapter -2.3 points per +0.1 leak (CIs exclude 0) |
+| WP5 coverage | NEEDS PERMISSION | downloads of extra detector checkpoints and Deepfake-Eval-2024; decision on a second training protocol |
+| WP6 release | DONE (tool + template) | tools/source_control.py, docs/RELEASE.md; licence checks still to do |
+| WP7 writing | DRAFT v2 DONE | paper/draft_v2.md; A2f section pending |
+| WP8 checks | PARTLY | all references verified; Pagon et al. and DF40 resolution analysis still to read in full; co-author recomputation pending |
+
+**Revised outlook.** With G1 negative for ranking changes and the frequency mechanism already reported by Dual Data Alignment, the strongest defensible contributions are: (1) the per-set, per-feature-group source audit with a face-free probe; (2) evidence that single-set DF40/Wild AUROCs swing by many points under matching while rankings hold; (3) the fixed-effects result that detectors differ in leak reliance; (4) the controlled null result for nuisance erasure. This is a solid analysis paper. A Q1 venue is possible but not likely without WP5 (more detectors, a realistic external set, a second training protocol); a strong Q2 journal is the realistic target today.
+
+
 Prepared 2026-10-18 after re-analysing every result in the project. It covers the honest current position, what a Q1 reviewer will test, the new evidence found while writing this, the competing work, and step-by-step work packages with commands, outputs, success criteria and decision gates.
 
 Nothing here guarantees acceptance. It is the plan most likely to turn the current material into a paper that a Q1 journal would take seriously.

@@ -39,9 +39,11 @@ ap.add_argument("--B", type=int, default=2000)
 # and Celeb-DF). Non-default runs write to outputs/tables/phase3/hier_<frames>_<preds>/, never over the Phase 1 tables.
 ap.add_argument("--preds", default="harness", choices=["harness", "official"])
 ap.add_argument("--frames", default="all", choices=["all", "subset"])
+ap.add_argument("--outd", default="", help="write every output here instead (e.g. a larger-B rerun); never over Phase 1")
 a = ap.parse_args()
 PH1 = "outputs/tables/phase1"
 OUTD = PH1 if (a.preds, a.frames) == ("harness", "all") else f"outputs/tables/phase3/hier_{a.frames}_{a.preds}"
+OUTD = a.outd or OUTD
 os.makedirs(OUTD, exist_ok=True)
 
 DF40 = ("CollabDiff DiT MidJourney StyleGANXL deepfacelab heygen pixart sadtalker sd2.1 simswap styleclip whichfaceisreal SiT StyleGAN3 "

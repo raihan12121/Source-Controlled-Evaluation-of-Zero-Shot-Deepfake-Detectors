@@ -91,13 +91,19 @@ The crop is 1.3 × the larger side of the face box (`src/saneclip/data/faces.py`
 | Xception (DeepfakeBench) | `external/weights/xception_best.pth` | dd61186f9ac8e99a | DeepfakeBench release; code: SCLBD/DeepfakeBench @ f188b1c |
 | 12 DeepfakeBench detectors | `external/weights/deepfakebench/*_best.pth` | see file | DeepfakeBench **v1.0.1** release weights, CC BY-NC 4.0 (`docs/MASTER_PIPELINE.md`) |
 | CLIP ViT-L/14 (HF format, used by Effort) | `external/weights/clip-vit-large-patch14/model.safetensors` | a2bf730a0c7debf1 | openai/clip-vit-large-patch14 |
-| CLIP ViT-L/14 (OpenAI `.pt`, our L14 models and Forensics Adapter) | `~/.cache/clip/ViT-L-14.pt` | b8cca3fd41ae0c99 | OpenAI CLIP release. File dated 2026-12-02 (re-downloaded during Phase 3); the hash is of the current file. |
+| CLIP ViT-L/14 (OpenAI `.pt`, Forensics Adapter) | `~/.cache/clip/ViT-L-14.pt` | b8cca3fd41ae0c99 | OpenAI CLIP release; the hash equals the one in OpenAI's download URL, which the loader verifies. |
+| CLIP ViT-L/14 (open_clip `openai`, our L14 models and UnivFD) | HF cache `timm/vit_large_patch14_clip_224.openai` | 9ce2e8a8ebfff379 | HF revision 18d0535469bb561bf468d76c1d73aa35156c922b, `open_clip_model.safetensors`; open_clip 3.3 prefers the HF hub over the OpenAI URL |
 | SD-1.5 VAE (`stabilityai/sd-vae-ft-mse`) | `data/models/sd-vae-ft-mse/` | a1d993488569e928 | HF revision 31f26fdeee1355a5c34592e401dd41e45d25a493 (E6 check: it reproduces the stored training negatives, mean \|diff\| 0.007) |
 | VQ-f4 (`CompVis/ldm-celebahq-256`, vqvae) | `data/models/ldm-celebahq-256/vqvae/` | 051f55600f2ae1a0 | HF revision 03978f22272a3c2502da709c3940e227c9714bdd |
-| CLIP ViT-B/16 (open_clip `openai`) | — | **not available** | not in the local cache any more; state the open_clip pretrained tag `openai` |
-| SDXL VAE (`stabilityai/sdxl-vae`, aligned_224 test set) | — | **not available** | not in the local cache; state the HF id and record its revision when re-downloaded |
+| CLIP ViT-B/16 (open_clip `openai`, our B16 models) | HF cache `timm/vit_base_patch16_clip_224.openai` | 4b8699299b1e8997 | HF revision 977e3dd0ec55ab8da155f2fbeb6b5f54948b6e3d, `open_clip_model.safetensors`; **matches the SHA-256 published by Hugging Face**. (The earlier "not available" was wrong: the file was cached under the hub name.) |
+| SDXL VAE (`stabilityai/sdxl-vae`, aligned_224 test set) | not cached | 1598f3d24932bcfe (published) | HF revision 6f5909a7e596173e25d4e97b07fd19cdf9611c76, unchanged since 2023-08-04, so it is the revision we used. The hash is the published one of `diffusion_pytorch_model.safetensors`, the file diffusers loads by default; it was not checked against a local copy. |
 
-- **Download URLs** for the Effort, Forensics Adapter, SBI and DeepfakeBench checkpoints were not recorded in the repository. They must be copied from each project's README, or its release page, before publication.
+- **Download sources** (from each project's README at the recorded commit; added 2026-12-04):
+  - Effort, FF++ checkpoint: Google Drive file id `1m4fyJecABU-Yk3bJ4b1WhUwQa0xCkMLI` (Effort-AIGI-Detection README, "Download checkpoints").
+  - Forensics Adapter: Google Drive file id `1UlaAUTtsX87ofIibf38TtfAKIsnA7WVm` (ForensicsAdapter README, "Model Weights").
+  - SBI, FF-c23: Google Drive file id `1X0-NYT8KPursLZZdxduRQju6E52hauV0` (SelfBlendedImages README, "Pretrained model").
+  - Xception and the 12 DeepfakeBench detectors: GitHub release `SCLBD/DeepfakeBench` v1.0.1 (published 2023-11-25).
+- **Published hashes:** none of these projects publishes a checksum (the GitHub API returns no digest for the v1.0.1 assets; Google Drive gives none). The **byte sizes of all 13 DeepfakeBench files match the v1.0.1 release assets exactly**. For the three Google Drive files, our SHA-256 values are the only record.
 - **Our 21 trained checkpoints** (L14 A1/A2 × 3 seeds, B16 90-epoch, B16 pilot A1/A2/A2F × 3, E6 A2vq × 3, plus `L14_paired_seed0` and `L14_unpaired_seed0`) are hashed in `phase7_sha256_own.txt`. They are LayerNorm-only and about 0.2–0.4 MB each.
 
 ### 3.5 Training (from each run's `config_resolved.yaml`)
@@ -199,8 +205,8 @@ Releasing predictions and features keyed by file path is likely safer than relea
 
 ## 5. Open items after Phase 7
 
-1. Copy the download URLs (or release tags) of the Effort, Forensics Adapter, SBI and DeepfakeBench checkpoints from their projects. Check the hashes against any the projects publish.
-2. Record the CLIP ViT-B/16 (open_clip `openai`) and SDXL VAE revisions and hashes when they are next downloaded.
+1. **Done 2026-12-04:** download sources recorded (§3.4); no project publishes a hash; DeepfakeBench sizes match the release.
+2. **Done 2026-12-04:** ViT-B/16 hashed from the HF cache (matches the published hash); SDXL VAE revision and published hash recorded (not verified locally).
 3. Fill the licence and codec-history columns of the provenance table (Phase 2), and check each dataset's terms before any release.
 4. From now on, log library versions with each run (for example, `pip freeze` next to `config_resolved.yaml`).
 5. Write the outer-band correction (§2) into the paper in Phase 8.
